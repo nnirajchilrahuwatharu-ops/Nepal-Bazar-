@@ -1,423 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Nepal Bazar & Online Shopping - Best Deals in Nepal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Bazar & Online Shopping</title>
 <style>
-:root {
---primary: #f85606;
---primary-dark: #d94800;
---dark: #0f172a;
---light: #f1f5f9;
---white: #ffffff;
---gray: #64748b;
---accent: #fbbf24;
---green: #16a34a;
-}
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
--webkit-tap-highlight-color: transparent;
-}
-body {
-background-color: var(--light);
-color: var(--dark);
-padding-bottom: 75px;
-}
-/* Top App Header */
-header {
-background: linear-gradient(135deg, var(--primary), #ff7b00);
-color: var(--white);
-padding: 14px 15px;
-position: sticky;
-top: 0;
-z-index: 100;
-box-shadow: 0 3px 10px rgba(248, 86, 6, 0.25);
-}
-.header-top {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 10px;
-}
-.brand-title {
-font-size: 1.15rem;
-font-weight: 800;
-line-height: 1.2;
-}
-.brand-sub {
-font-size: 0.72rem;
-opacity: 0.9;
-font-weight: 500;
-}
-.partner-tag {
-background: rgba(255, 255, 255, 0.2);
-padding: 4px 10px;
-border-radius: 20px;
-font-size: 0.72rem;
-font-weight: 600;
-backdrop-filter: blur(4px);
-}
-.search-wrap {
-position: relative;
-}
-.search-input {
-width: 100%;
-padding: 10px 15px;
-border-radius: 25px;
-border: none;
-font-size: 0.9rem;
-outline: none;
-box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-}
-/* Hero Sale Banner */
-.hero-banner {
-background: linear-gradient(120deg, #1e293b, #0f172a);
-color: var(--white);
-margin: 12px;
-padding: 16px;
-border-radius: 14px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-}
-.hero-banner h2 {
-color: var(--accent);
-font-size: 1.05rem;
-margin-bottom: 4px;
-}
-.hero-banner p {
-font-size: 0.8rem;
-color: #cbd5e1;
-line-height: 1.3;
-}
-.hero-badge {
-display: inline-block;
-background: var(--primary);
-color: white;
-font-size: 0.7rem;
-padding: 3px 8px;
-border-radius: 4px;
-margin-top: 8px;
-font-weight: 700;
-}
-/* Categories Bar */
-.cat-bar {
-display: flex;
-gap: 8px;
-overflow-x: auto;
-padding: 4px 12px 12px;
-scrollbar-width: none;
-}
-.cat-bar::-webkit-scrollbar { display: none; }
-.cat-pill {
-background: var(--white);
-color: var(--dark);
-border: 1px solid #cbd5e1;
-padding: 7px 14px;
-border-radius: 20px;
-font-size: 0.82rem;
-font-weight: 600;
-white-space: nowrap;
-cursor: pointer;
-transition: 0.2s;
-}
-.cat-pill.active {
-background: var(--primary);
-color: var(--white);
-border-color: var(--primary);
-}
-/* Section Header */
-.sec-header {
-padding: 4px 14px 10px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-.sec-header h3 {
-font-size: 1rem;
-font-weight: 700;
-}
-.sec-header span {
-font-size: 0.78rem;
-color: var(--primary);
-font-weight: 600;
-}
-/* Product Grid */
-.grid {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 10px;
-padding: 0 12px;
-}
-@media (min-width: 768px) {
-.grid {
-grid-template-columns: repeat(4, 1fr);
-max-width: 1100px;
-margin: 0 auto;
-}
-}
-.product-card {
-background: var(--white);
-border-radius: 12px;
-overflow: hidden;
-box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-transition: transform 0.15s;
-}
-.product-card:active {
-transform: scale(0.98);
-}
-.thumb {
-position: relative;
-width: 100%;
-height: 145px;
-background: #e2e8f0;
-}
-.thumb img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-}
-.off-tag {
-position: absolute;
-top: 0;
-left: 0;
-background: var(--primary);
-color: var(--white);
-font-size: 0.68rem;
-font-weight: 700;
-padding: 3px 7px;
-border-bottom-right-radius: 8px;
-}
-.cod-tag {
-position: absolute;
-bottom: 6px;
-right: 6px;
-background: rgba(15, 23, 42, 0.78);
-color: #fff;
-font-size: 0.65rem;
-padding: 2px 6px;
-border-radius: 4px;
-}
-.details {
-padding: 10px;
-}
-.p-name {
-font-size: 0.85rem;
-font-weight: 600;
-margin-bottom: 6px;
-display: -webkit-box;
--webkit-line-clamp: 2;
--webkit-box-orient: vertical;
-overflow: hidden;
-line-height: 1.3;
-}
-.prices {
-display: flex;
-align-items: baseline;
-gap: 6px;
-margin-bottom: 8px;
-}
-.now-price {
-color: var(--primary);
-font-size: 0.98rem;
-font-weight: 800;
-}
-.was-price {
-color: var(--gray);
-font-size: 0.74rem;
-text-decoration: line-through;
-}
-.daraz-btn {
-display: block;
-width: 100%;
-background: var(--primary);
-color: var(--white);
-text-align: center;
-text-decoration: none;
-padding: 8px 6px;
-border-radius: 7px;
-font-size: 0.82rem;
-font-weight: 700;
-}
-.daraz-btn:hover {
-background: var(--primary-dark);
-}
-/* Footer */
-footer {
-text-align: center;
-padding: 22px 15px;
-font-size: 0.78rem;
-color: var(--gray);
-}
-.f-links {
-margin-bottom: 8px;
-}
-.f-links a {
-color: var(--dark);
-margin: 0 8px;
-font-weight: 600;
-text-decoration: underline;
-cursor: pointer;
-}
-/* Bottom App Navigation */
-.bottom-bar {
-position: fixed;
-bottom: 0;
-left: 0;
-width: 100%;
-background: var(--white);
-border-top: 1px solid #e2e8f0;
-display: flex;
-justify-content: space-around;
-padding: 9px 0;
-z-index: 100;
-}
-.tab-btn {
-text-align: center;
-font-size: 0.72rem;
-font-weight: 600;
-color: var(--gray);
-cursor: pointer;
-}
-.tab-btn.active {
-color: var(--primary);
-}
-.tab-icon {
-display: block;
-font-size: 1.15rem;
-margin-bottom: 2px;
-}
-/* Info Modal */
-.modal-bg {
-display: none;
-position: fixed;
-inset: 0;
-background: rgba(0,0,0,0.65);
-z-index: 200;
-align-items: center;
-justify-content: center;
-padding: 16px;
-}
-.modal-box {
-background: var(--white);
-padding: 20px;
-border-radius: 14px;
-max-width: 420px;
-width: 100%;
-font-size: 0.88rem;
-line-height: 1.5;
-}
-.modal-close {
-margin-top: 15px;
-width: 100%;
-padding: 10px;
-background: var(--dark);
-color: var(--white);
-border: none;
-border-radius: 8px;
-font-weight: 600;
-cursor: pointer;
-}
+:root{--p:#f85606;--d:#0f172a;--l:#f1f5f9;--w:#fff;--g:#64748b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--l);color:var(--d);padding-bottom:70px}
+header{background:var(--p);color:var(--w);padding:14px;position:sticky;top:0;z-index:50}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.search{width:100%;padding:9px 14px;border:none;border-radius:20px;outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 12px}
+.cat{background:var(--w);border:1px solid #cbd5e1;padding:6px 12px;border-radius:18px;font-size:13px;font-weight:600;white-space:nowrap}
+.cat.active{background:var(--p);color:var(--w);border-color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 12px}
+.card{background:var(--w);border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.card img{width:100%;height:135px;object-fit:cover;background:#e2e8f0}
+.info{padding:10px}
+.title{font-size:13px;font-weight:600;margin-bottom:5px;height:34px;overflow:hidden}
+.price{color:var(--p);font-weight:800;font-size:15px}
+.old{color:var(--g);font-size:11px;text-decoration:line-through;margin-left:5px}
+.btn{display:block;margin-top:8px;background:var(--p);color:var(--w);text-align:center;text-decoration:none;padding:8px;border-radius:6px;font-size:13px;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;width:100%;background:var(--w);border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:10px 0;font-size:12px;font-weight:600}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px;z-index:100}
+.box{background:var(--w);padding:18px;border-radius:12px;max-width:380px;width:100%}
+.close{margin-top:12px;width:100%;padding:9px;background:var(--d);color:var(--w);border:none;border-radius:7px}
 </style>
 </head>
 <body>
-Code
 <header>
-    <div class="header-top">
-        <div>
-            <div class="brand-title">Nepal Bazar & Online Shopping</div>
-            <div class="brand-sub">Best Deals & Curated Offers Across Nepal</div>
-        </div>
-        <div class="partner-tag">🇳🇵 Daraz Partner</div>
-    </div>
-    <div class="search-wrap">
-        <input type="text" id="searchBox" class="search-input" placeholder="Search earbuds, watches, fashion, gadgets..." onkeyup="searchItems()">
-    </div>
+  <div class="top">
+    <div><b>Nepal Bazar & Online Shopping</b><div style="font-size:11px">Daraz Partner Deals Nepal</div></div>
+    <span style="font-size:11px;background:rgba(255,255,255,.2);padding:4px 8px;border-radius:12px">🇳🇵 Nepal</span>
+  </div>
+  <input id="q" class="search" placeholder="Search deals..." onkeyup="runFilter()">
 </header>
 
-<div class="hero-banner">
-    <div>
-        <h2>🔥 Daraz Mega Deals Nepal</h2>
-        <p>Handpicked trending gadgets & fashion with Cash on Delivery across Nepal.</p>
-        <span class="hero-badge">Up to 60% OFF Today</span>
-    </div>
-    <div style="font-size: 2.3rem;">🛍️</div>
+<div class="cats">
+  <button class="cat active" onclick="setCat('all',this)">All</button>
+  <button class="cat" onclick="setCat('gadgets',this)">Gadgets</button>
+  <button class="cat" onclick="setCat('fashion',this)">Fashion</button>
+  <button class="cat" onclick="setCat('under999',this)">Under Rs. 999</button>
 </div>
 
-<div class="cat-bar">
-    <button class="cat-pill active" onclick="selectCat('all', this)">All Deals</button>
-    <button class="cat-pill" onclick="selectCat('gadgets', this)">Tech & Gadgets</button>
-    <button class="cat-pill" onclick="selectCat('fashion', this)">Fashion</button>
-    <button class="cat-pill" onclick="selectCat('home', this)">Home & Lifestyle</button>
-    <button class="cat-pill" onclick="selectCat('under999', this)">Under Rs. 999</button>
+<div class="grid" id="grid"></div>
+
+<div class="nav">
+  <div onclick="setCat('all',document.querySelector('.cat'))">🏠 Home</div>
+  <div onclick="setCat('under999',document.querySelectorAll('.cat')[3])">🏷️ Under 999</div>
+  <div onclick="openM('About Nepal Bazar','Curated Daraz Nepal deals with Cash on Delivery across Nepal.')">ℹ️ About</div>
+  <div onclick="openM('Affiliate Disclosure','We may earn a commission from Daraz links at no extra cost to you.')">📢 Info</div>
 </div>
 
-<div class="sec-header">
-    <h3 id="listHeading">Trending Deals</h3>
-    <span>Verified Daraz Links</span>
-</div>
-
-<div class="grid" id="itemsGrid"></div>
-
-<footer>
-    <div class="f-links">
-        <a onclick="showInfo('about')">About Us</a>
-        <a onclick="showInfo('privacy')">Privacy Policy</a>
-        <a onclick="showInfo('disclosure')">Affiliate Disclosure</a>
-        <a onclick="showInfo('contact')">Contact</a>
-    </div>
-    <p>© 2026 Nepal Bazar & Online Shopping. All rights reserved.</p>
-    <p style="margin-top: 4px; font-size: 0.72rem;">Orders & Cash on Delivery are safely fulfilled via Daraz Nepal.</p>
-</footer>
-
-<div class="bottom-bar">
-    <div class="tab-btn active" onclick="selectCat('all', document.querySelector('.cat-pill'))">
-        <span class="tab-icon">🏠</span>Home
-    </div>
-    <div class="tab-btn" onclick="selectCat('under999', document.querySelectorAll('.cat-pill')[4])">
-        <span class="tab-icon">🏷️</span>Under 999
-    </div>
-    <div class="tab-btn" onclick="showInfo('about')">
-        <span class="tab-icon">ℹ️</span>About
-    </div>
-    <div class="tab-btn" onclick="showInfo('contact')">
-        <span class="tab-icon">📞</span>Support
-    </div>
-</div>
-
-<div class="modal-bg" id="infoModal">
-    <div class="modal-box">
-        <h3 id="mTitle" style="color: var(--primary); margin-bottom: 8px;">Title</h3>
-        <p id="mText">Text</p>
-        <button class="modal-close" onclick="hideInfo()">Close</button>
-    </div>
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="mT" style="color:#f85606;margin-bottom:6px"></h3>
+    <p id="mB" style="font-size:14px;line-height:1.4"></p>
+    <button class="close" onclick="document.getElementById('modal').style.display='none'">Close</button>
+  </div>
 </div>
 
 <script>
-    // यहाँ अपने Daraz Affiliate प्रोडक्ट्स और लिंक्स अपडेट करें
-    const catalog = [
-        {
-            name: "Pro Wireless Bluetooth Earbuds with LED Display",
-            price: 899,
-            oldPrice: 1999,
-            off: "55% OFF",
-            category: "gadgets",
-            under999: true,
-            img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80",
-            link: "https://www.daraz.com.np/"
-        },
-        {
-            name: "Smart Fitness Watch Waterproof Step & Heart Monitor",
-            price: 949,
-            oldPrice: 2200,
-            off: "57% OFF",
-            category: "gadgets",
+const items=[
+  {n:"Wireless Bluetooth Earbuds",p:899,o:1999,c:"gadgets",u:1,i:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80",l:"https://www.daraz.com.np/"},
+  {n:"Smart Fitness Watch",p:949,o:2200,c:"gadgets",u:1,i:"https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&q=80",l:"https://www.daraz.com.np/"},
+  {n:"Casual All-Weather Jacket",p:1499,o:2800,c:"fashion",u:0,i:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",l:"https://www.daraz.com.np/"},
+  {n:"Travel Backpack",p:1199,o:2100,c:"fashion",u:0,i:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80",l:"https://www.daraz.com.np/"}
+];
+let curCat="all";
+function render(list){
+  document.getElementById("grid").innerHTML=list.map(x=>`
+    <div class="card">
+      <img src="${x.i}" alt="${x.n}">
+      <div class="info">
+        <div class="title">${x.n}</div>
+        <div><span class="price">Rs. ${x.p}</span><span class="old">Rs. ${x.o}</span></div>
+        <a class="btn" href="${x.l}" target="_blank" rel="nofollow sponsored">Buy on Daraz ↗</a>
+      </div>
+    </div>`).join("");
+}
+function setCat(c,el){
+  curCat=c;
+  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+  if(el)el.classList.add("active");
+  runFilter();
+}
+function runFilter(){
+  const s=document.getElementById("q").value.toLowerCase();
+  render(items.filter(x=>{
+    const mCat=curCat==="all"||(curCat==="under999"?x.u:x.c===curCat);
+    return mCat && x.n.toLowerCase().includes(s);
+  }));
+}
+function openM(t,b){
+  document.getElementById("mT").innerText=t;
+  document.getElementById("mB").innerText=b;
+  document.getElementById("modal").style.display="flex";
+}
+render(items);
+</script>
+</body>
+</html>
